@@ -1,0 +1,14 @@
+node_modules
+.git
+.github
+.impeccable
+docs
+tmp
+data
+.env
+.env.*
+*.docx
+PROJECT_HANDOFF.md
+HANDOFF_V1.1.md
+.DS_Store
+Thumbs.db

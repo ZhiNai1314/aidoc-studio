@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 转 Word 工作台 · DeepSeek/ChatGPT 公式与论文三线表一键转标准 Word (.docx)</title>
+  <meta
+    name="description"
+    content="免费开源的 AI 转 Word 工作台：支持 DeepSeek、豆包、Kimi、元宝、千问、ChatGPT、Claude、Gemini 内容免改直粘，一键生成 Word 原生可双击编辑公式（OMML）、学术论文三线表与 GB/T 9704 国标公文 .docx，零登录、不落盘、实时 A4 预览。"
+  />
+  <meta
+    name="keywords"
+    content="AI转Word,DeepSeek转Word,ChatGPT转Word,豆包转Word,Kimi转Word,Markdown转Word,LaTeX转Word公式,OMML可编辑公式,论文三线表,GB/T 9704公文排版,开源docx转换工具"
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="application-name" content="AI 转 Word 工作台" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="AI 转 Word 工作台" />
+  <meta property="og:title" content="AI 转 Word 工作台 · 原生可编辑公式 + 论文三线表 + 国标公文一键导出" />
+  <meta
+    property="og:description"
+    content="DeepSeek、豆包、Kimi、ChatGPT 等多平台 AI 回复免改直粘，自动净化思考过程与联网角标，导出 Microsoft Word / WPS 原生可双击编辑公式与标准三线表 .docx。"
+  />
+  <meta property="og:image" content="/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 转 Word 工作台 · 多 AI 平台公式与表格一键转标准 Word" />
+  <meta
+    name="twitter:description"
+    content="免费开源、零登录不落盘。LaTeX 数学公式直出 Word 原生可编辑 OMML，内置论文三线表与 GB/T 9704 国标公文模板。"
+  />
+  <meta name="twitter:image" content="/assets/og-preview.png" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="/styles.css?v=52" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "AI 转 Word 工作台（AI to Word Studio）",
+          "alternateName": ["AI to Word Studio", "AI转Word工具", "DeepSeek转Word工具"],
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web, Windows, macOS, Linux, Docker",
+          "inLanguage": "zh-CN",
+          "isAccessibleForFree": true,
+          "license": "https://opensource.org/licenses/MIT",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "CNY"
+          },
+          "description": "开源免费的多 AI 平台内容免改直粘一键转标准 Word（.docx）工具。支持 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、ChatGPT、Claude、Gemini，内置 LaTeX 到 Word 原生可编辑公式（OMML）编译器、学术论文三线表与 GB/T 9704 国标公文排版预设，纯内存实时转换不落盘。",
+          "featureList": [
+            "LaTeX 数学公式转为 Microsoft Word 与 WPS 原生可双击编辑的 OMML 公式（含行内公式、积分、矩阵、分段函数与表格单元格内嵌公式）",
+            "自动区分美元金额与行内数学公式，避免误伤价格文本",
+            "开箱即用的日常办公、学术论文三线表、GB/T 9704 国标公文三大排版预设与 34 款 Word 标准中英文字体",
+            "自动净化 AI 深度思考过程、联网搜索引用角标与末尾免责声明",
+            "支持鼠标划选网页富文本粘贴，自动从 KaTeX/MathJax DOM 还原 LaTeX 与表格",
+            "零数据库、零登录、零外部 CDN，支持本地与 Docker 自托管"
+          ],
+          "screenshot": "/assets/og-preview.png"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "如何把 DeepSeek、豆包、Kimi 或 ChatGPT 的数学公式和表格无损复制到 Word？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "点击 AI 回复底部的复制按钮或直接鼠标划选网页内容，粘贴到 AI 转 Word 工作台左侧即可自动还原公式与表格，并一键导出包含原生可编辑 OMML 公式的标准 .docx 文档。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "导出后的 Word 公式是图片还是可以双击编辑的原生公式？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "全部正文与表格单元格内的数学公式均编译为 Word 原生 OMML（<m:oMath>）对象而非死图片。下载打开后如 Word 显示受保护视图，点击「启用编辑」即可双击任意公式直接修改。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何一键生成符合高校论文规范的宋体小四与学术三线表 Word 文档？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "在工作台顶部切换到「学术论文」预设，系统会自动配置宋体小四正文、Times New Roman 西文、1.5 倍行距、黑体标题、首行空两格、1.5pt/0.75pt 标准三线表与页脚自动页码。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "工具是否需要登录，文档内容会上传保存吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "无需注册登录，免费开源（MIT 协议）。服务端在内存中实时编译并返回 .docx，不落盘、不记录正文与文件名，也可使用 Docker 或 Node.js 私有部署在本地或内网。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- 顶栏：品牌与文档名 · 居中场景模板分段器 · 更多排版/帮助/主导出 -->
+    <header class="studio-header">
+      <div class="header-left">
+        <div class="brand-lockup">
+          <img
+            src="/assets/app-icon.png"
+            alt=""
+            class="brand-icon-img"
+            width="28"
+            height="28"
+          />
+          <h1 class="brand-name">AI 转 Word</h1>
+        </div>
+        <span class="header-slash" aria-hidden="true"></span>
+        <div class="doc-title-wrap">
+          <label for="optFilename" class="sr-only">导出文档名称</label>
+          <input
+            type="text"
+            id="optFilename"
+            class="doc-title-input"
+            placeholder="未命名文档"
+            maxlength="80"
+            title="点击修改导出文件名"
+          />
+          <span class="doc-ext" aria-hidden="true">.docx</span>
+        </div>
+      </div>
+
+      <!-- 居中：三档场景预设分段器 -->
+      <div class="header-center">
+        <div class="preset-group" id="presetGroup" role="radiogroup" aria-label="快捷排版模板">
+          <span class="seg-slider" id="presetSlider" aria-hidden="true"></span>
+          <button type="button" class="seg-btn is-active" data-preset="general" aria-pressed="true" title="日常办公：微软雅黑五号，1.35倍行距，常规网格表">日常办公</button>
+          <button type="button" class="seg-btn" data-preset="academic" aria-pressed="false" title="学术论文：宋体小四，1.5倍行距，自动三线表、首行缩进与页码">学术论文</button>
+          <button type="button" class="seg-btn" data-preset="official" aria-pressed="false" title="国标公文：仿宋_GB2312 三号，固定28磅行距，GB/T 9704 页边距与页码">标准公文</button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="status-feedback" id="statusText" aria-live="polite"></span>
+        <!-- 仅移动端显示的排版入口（桌面端已下沉至 A4 预览栏右侧与快捷格式合一） -->
+        <button
+          type="button"
+          class="btn-icon-only mobile-only-inspector-btn"
+          id="btnMobileInspectorToggle"
+          aria-pressed="false"
+          aria-label="排版设置"
+          title="展开或收起排版设置"
+        >
+          <i data-lucide="sliders-horizontal" class="ui-icon" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="btn-icon-only"
+          id="btnHelpToggle"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-label="实用工具与使用帮助"
+          title="实用快捷工具、快捷键与使用说明"
+        >
+          <i data-lucide="help-circle" class="ui-icon" aria-hidden="true"></i>
+        </button>
+        <div class="export-split-btn" id="desktopExportGroup">
+          <button type="button" class="btn-primary-cta split-main-btn" id="btnDownload" title="请先粘贴或输入内容后导出" disabled>
+            <i data-lucide="download" class="ui-icon ui-icon-cta" aria-hidden="true"></i>
+            <span class="btn-download-label">导出 Word</span>
+          </button>
+          <span class="split-divider" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="btn-primary-cta split-caret-btn"
+            id="btnExportMenu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-label="更多导出格式"
+            title="选择导出 Word / PDF / Markdown"
+            disabled
+          >
+            <i data-lucide="chevron-down" class="ui-icon split-caret-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 微信 / 小红书 / 闲鱼等内置浏览器下载拦截提示条（仅内置 WebView 自动显示） -->
+    <div class="inapp-banner" id="inAppBanner" hidden>
+      <span class="inapp-banner-text">当前在 App 内置浏览器中，保存 Word 可能被拦截，请点右上角 ··· 选择「在浏览器中打开」</span>
+      <button type="button" class="inapp-copy-btn" id="btnCopyUrlBanner">复制网址</button>
+    </div>
+
+    <!-- 移动端分段视图切换条（< 900px 显示） -->
+    <div class="mobile-bar" role="tablist" aria-label="编辑与预览切换">
+      <div class="mobile-seg-track">
+        <button type="button" class="mobile-tab is-active" data-tab="editor" role="tab" aria-selected="true">粘贴原文</button>
+        <button type="button" class="mobile-tab" data-tab="preview" role="tab" aria-selected="false">Word 预览</button>
+      </div>
+      <div class="mobile-filename-wrap">
+        <label for="mobileFilenameInput" class="sr-only">导出文件名</label>
+        <input
+          type="text"
+          id="mobileFilenameInput"
+          class="mobile-filename-input"
+          placeholder="未命名文档"
+          maxlength="80"
+          autocomplete="off"
+        />
+        <span class="mobile-filename-ext" aria-hidden="true">.docx</span>
+      </div>
+    </div>
+
+    <!-- 嵌入式双画布工作台（左：圆角原文编辑卡片 · 右：实体 A4 纸展台 · 侧栏：紧凑双列排版面板） -->
+    <div class="studio-body is-inspector-collapsed" id="studioBody">
+      <main class="studio-workspace" data-mobile-view="editor">
+        <!-- 左栏：嵌入式原文编辑卡片 -->
+        <section class="pane-editor" id="editorPane" aria-label="AI 内容输入区">
+          <div class="editor-card">
+            <div class="pane-bar editor-bar">
+              <div class="editor-actions">
+                <button type="button" class="tool-btn tool-btn-accent" id="btnPaste">
+                  <i data-lucide="clipboard-paste" class="ui-icon" aria-hidden="true"></i>
+                  <span>粘贴</span>
+                </button>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <button type="button" class="tool-btn" id="btnUpload">
+                  <i data-lucide="upload" class="ui-icon" aria-hidden="true"></i>
+                  <span>导入</span>
+                </button>
+                <input type="file" id="fileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+                <button type="button" class="tool-btn" id="btnCycleSample" title="切换体验高数公式、论文三线表与杂乱 AI 回复样例">
+                  <i data-lucide="book-open" class="ui-icon" aria-hidden="true"></i>
+                  <span>换样例</span>
+                </button>
+                <button type="button" class="tool-btn" id="btnFindToggle" title="在原文中查找关键词（编辑区内按 Ctrl+F）">
+                  <i data-lucide="search" class="ui-icon" aria-hidden="true"></i>
+                  <span>查找</span>
+                </button>
+              </div>
+
+              <button type="button" class="tool-btn tool-btn-danger" id="btnClear" title="清空内容与本地草稿">
+                <i data-lucide="trash-2" class="ui-icon" aria-hidden="true"></i>
+                <span>清空</span>
+              </button>
+            </div>
+
+            <!-- 原文查找条 -->
+            <div class="editor-search-bar" id="editorSearchBar" hidden>
+              <i data-lucide="search" class="ui-icon search-lead-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="editorSearchInput"
+                class="editor-search-input"
+                placeholder="在原文中查找关键词，按 Enter 跳转..."
+                autocomplete="off"
+              />
+              <span class="search-count" id="editorSearchCount">0 / 0</span>
+              <button type="button" class="search-nav-btn" id="btnFindPrev" title="上一个匹配" aria-label="上一个匹配">
+                <i data-lucide="chevron-up" class="ui-icon" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="search-nav-btn" id="btnFindNext" title="下一个匹配" aria-label="下一个匹配">
+                <i data-lucide="chevron-down" class="ui-icon" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="search-nav-btn" id="btnFindClose" title="关闭查找" aria-label="关闭查找">
+                <i data-lucide="x" class="ui-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="notice-bar" id="richPasteBar" hidden>
+              <span class="notice-text">
+                <i data-lucide="sparkles" class="ui-icon" aria-hidden="true"></i>
+                <span id="richPasteText">已自动从网页划选内容中还原公式与表格</span>
+              </span>
+              <button type="button" class="inline-action" id="btnUndoRichPaste">改用纯文本</button>
+            </div>
+
+            <div class="notice-bar notice-bar-undo" id="undoBar" hidden>
+              <span class="notice-text" id="undoBarText">已清空内容</span>
+              <button type="button" class="inline-action" id="btnUndoAction">撤销恢复</button>
+            </div>
+
+            <div class="editor-dropzone" id="editorDropzone">
+              <textarea
+                id="markdownInput"
+                spellcheck="false"
+                placeholder="直接粘贴 DeepSeek、豆包、Kimi、元宝、千问、ChatGPT、Claude 或 Gemini 的回复内容&#10;&#10;· 点平台「复制」按钮，或直接划选网页复制均可自动还原公式表格&#10;· 也可拖入或导入本地 .md / .txt 文件&#10;· 桌面端按 Ctrl + Enter 立即下载标准 Word"
+              ></textarea>
+              <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+                <i data-lucide="upload" class="ui-icon drop-overlay-icon" aria-hidden="true"></i>
+                <span>松开鼠标即可载入 Markdown / 文本文件</span>
+              </div>
+            </div>
+
+            <!-- 编辑卡底部状态条：示范稿提示与字数公式统计完整舒展不截断 -->
+            <div class="editor-footer">
+              <div class="editor-footer-left">
+                <span class="demo-chip" id="demoHintBar" hidden title="当前为示范样例，直接粘贴你的 AI 回复会自动整篇替换">
+                  <span class="demo-dot" aria-hidden="true"></span>
+                  示范样例 · 直接粘贴自动替换
+                </span>
+                <span class="editor-footer-hint">支持富文本划选与 Markdown 直粘</span>
+              </div>
+              <div class="stats-inline" id="statsBar" aria-label="文档统计">
+                <span><strong id="statChars">0</strong> 字</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span><strong id="statMath">0</strong> 公式</span>
+                <span id="statCleanedWrap" hidden>
+                  <button
+                    type="button"
+                    class="stat-cleaned-pill"
+                    id="btnCleanedDetail"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    title="点击查看自动净化的明细内容"
+                  >
+                    已净 <strong id="statCleaned">0</strong> 处
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 中缝拖拽分割手柄（双击恢复黄金分栏比例） -->
+        <div
+          class="split-resizer"
+          id="splitResizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="拖动调节左右栏宽度，双击还原默认比例"
+          title="拖动调节左右宽度 · 双击还原默认比例"
+        ></div>
+
+        <!-- 右栏：实体 A4 纸展台 + 悬浮可交互快捷格式条 -->
+        <section class="pane-preview" id="previewPane" aria-label="Word 实时排版预览区">
+          <div class="pane-bar preview-bar">
+            <div class="preview-title-group">
+              <span class="pane-heading" id="previewPaneHeading">A4 预览</span>
+              <!-- 收起右侧检查器时：可直接点击修改高频格式，告别只能看不能点的死文字 -->
+              <div class="quick-format-strip" id="quickFormatStrip" aria-label="高频格式快捷调节">
+                <button
+                  type="button"
+                  class="quick-chip"
+                  id="quickFontBtn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  title="点击切换 Word 字体"
+                >
+                  <span id="quickFontVal">微软雅黑</span>
+                  <i data-lucide="chevron-down" class="ui-icon quick-chip-caret" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip"
+                  id="quickSizeBtn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  title="点击切换 Word 字号"
+                >
+                  <span id="quickSizeVal">五号 (10.5pt)</span>
+                  <i data-lucide="chevron-down" class="ui-icon quick-chip-caret" aria-hidden="true"></i>
+                </button>
+                <button
+                  type="button"
+                  class="quick-chip"
+                  id="quickSpacingBtn"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  title="点击切换 Word 行距"
+                >
+                  <span id="quickSpacingVal">1.35 倍</span>
+                  <i data-lucide="chevron-down" class="ui-icon quick-chip-caret" aria-hidden="true"></i>
+                </button>
+                <span class="quick-sep" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class="quick-toggle-chip"
+                  id="quickThreeLineBtn"
+                  aria-pressed="false"
+                  title="一键切换学术三线表"
+                >三线表</button>
+                <button
+                  type="button"
+                  class="quick-toggle-chip"
+                  id="quickIndentBtn"
+                  aria-pressed="false"
+                  title="一键切换正文首行空两格"
+                >空两格</button>
+              </div>
+              <!-- 展开右侧检查器时：收起上方快捷条，仅显示简洁规格摘要，避免左右控件重复 -->
+              <span class="preview-spec" id="previewSpecText">微软雅黑 · 五号 (10.5pt) · 1.35 倍 · 经典纯黑 · 网格表</span>
+            </div>
+
+            <div class="preview-bar-right">
+              <div class="zoom-controls" role="group" aria-label="纸张预览缩放">
+                <button type="button" class="zoom-btn" id="btnZoomOut" title="缩小纸张预览" aria-label="缩小预览">
+                  <i data-lucide="minus" class="ui-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="zoom-label" id="btnZoomReset" title="点击恢复 100%">100%</button>
+                <button type="button" class="zoom-btn" id="btnZoomIn" title="放大纸张预览" aria-label="放大预览">
+                  <i data-lucide="plus" class="ui-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+              <button
+                type="button"
+                class="preview-inspector-btn"
+                id="btnInspectorToggle"
+                aria-pressed="false"
+                title="展开或收起完整排版、页面与规范设置"
+              >
+                <i data-lucide="sliders-horizontal" class="ui-icon" aria-hidden="true"></i>
+                <span>排版设置</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-scroll" id="previewScroll">
+            <div class="paper-stage" id="paperStage">
+              <div class="paper-frame" id="paperFrame">
+                <div class="paper-toc-banner" id="paperTocBanner" hidden>
+                  <strong>目 录</strong>
+                  <span>导出 Word 后右键「更新域」自动生成完整章节与页码</span>
+                </div>
+                <article class="preview-paper" id="previewPaper" data-preset="general" data-table="grid" data-indent="false"></article>
+                <div class="paper-watermark" id="paperWatermark" aria-hidden="true" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 仅移动端抽屉遮罩（桌面端绝不盖暗预览纸面） -->
+      <div class="inspector-backdrop" id="inspectorBackdrop" hidden></div>
+
+      <!-- 右侧：Apple Pages 风格三标签「排版设置」检查器（文字 / 页面 / 规范，每页零滚动） -->
+      <aside class="inspector-pane" id="inspectorPane" aria-label="Word 排版样式检查器">
+        <div class="pane-bar inspector-bar">
+          <span class="pane-heading">排版设置</span>
+          <button type="button" class="inspector-close-btn" id="btnInspectorClose" title="收起排版设置栏" aria-label="收起排版设置栏">
+            <i data-lucide="x" class="ui-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- 三类心智清晰分页：文字 / 页面 / 规范 -->
+        <div class="inspector-tabs-wrap">
+          <div class="inspector-tabs" role="tablist" aria-label="排版设置分类">
+            <button type="button" class="inspector-tab is-active" data-inspector-tab="text" role="tab" aria-selected="true">
+              <i data-lucide="type" class="ui-icon inspector-tab-icon" aria-hidden="true"></i>
+              <span>文字</span>
+            </button>
+            <button type="button" class="inspector-tab" data-inspector-tab="page" role="tab" aria-selected="false">
+              <i data-lucide="file-text" class="ui-icon inspector-tab-icon" aria-hidden="true"></i>
+              <span>页面</span>
+            </button>
+            <button type="button" class="inspector-tab" data-inspector-tab="rules" role="tab" aria-selected="false">
+              <i data-lucide="sliders-horizontal" class="ui-icon inspector-tab-icon" aria-hidden="true"></i>
+              <span>规范</span>
+            </button>
+          </div>
+          <!-- 已保存的个人常用排版模板条（有保存记录时自动显现） -->
+          <div class="saved-presets-bar" id="savedPresetsBar" hidden>
+            <span class="saved-presets-label">我的模板</span>
+            <div class="saved-presets-list" id="savedPresetsList"></div>
+          </div>
+        </div>
+
+        <div class="inspector-scroll">
+          <!-- 页签 1：文字（正文与字体 · 标题字号与字体 · 行距与段距 · 折叠高级外观） -->
+          <div class="inspector-panel" data-inspector-panel="text" role="tabpanel">
+            <div class="inspector-section-card">
+              <div class="inspector-group-title">正文与字体</div>
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">中文字体</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboFontFamily"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择或搜索 Word 中文字体（支持拼音与自定义字体名）"
+                  >
+                    <span class="combo-value" id="comboFontFamilyVal">微软雅黑</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">正文字号</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboFontSize"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择或搜索 Word 字号（初号~八号及 5~72 任意磅值）"
+                  >
+                    <span class="combo-value" id="comboFontSizeVal">五号 (10.5pt)</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">英文字体</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboEnFont"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="单独指定英文与数字字体（如论文要求中文宋体 + 英文 Times New Roman）"
+                  >
+                    <span class="combo-value" id="comboEnFontVal">自动搭配</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">正文对齐</span>
+                  <div class="mini-seg-group" role="radiogroup" aria-label="正文对齐方式">
+                    <button type="button" class="mini-seg-btn is-active" data-body-align="left" aria-pressed="true">左对齐</button>
+                    <button type="button" class="mini-seg-btn" data-body-align="justify" aria-pressed="false">两端</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector-section-card">
+              <div class="inspector-group-title">标题字体与字号</div>
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">标题字体</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboHeadingFont"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="独立设置标题字体（如正文宋体 + 标题黑体，默认跟随正文）"
+                  >
+                    <span class="combo-value" id="comboHeadingFontVal">跟随正文</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">字号方案</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboHeadingSizeMode"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="一键套用论文/公文标准标题号数，或点击下方分别指定各级字号"
+                  >
+                    <span class="combo-value" id="comboHeadingSizeModeVal">随正文自动</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="heading-level-grid" aria-label="各级标题具体字号">
+                <div class="heading-level-cell">
+                  <span class="heading-level-label">一级 H1</span>
+                  <button
+                    type="button"
+                    class="combo-trigger heading-size-btn"
+                    id="comboH1Size"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="设置一级标题具体 Word 字号"
+                  >
+                    <span class="combo-value" id="comboH1SizeVal">16.5pt</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="heading-level-cell">
+                  <span class="heading-level-label">二级 H2</span>
+                  <button
+                    type="button"
+                    class="combo-trigger heading-size-btn"
+                    id="comboH2Size"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="设置二级标题具体 Word 字号"
+                  >
+                    <span class="combo-value" id="comboH2SizeVal">四号</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="heading-level-cell">
+                  <span class="heading-level-label">三级 H3</span>
+                  <button
+                    type="button"
+                    class="combo-trigger heading-size-btn"
+                    id="comboH3Size"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="设置三级标题具体 Word 字号"
+                  >
+                    <span class="combo-value" id="comboH3SizeVal">小四</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector-section-card">
+              <div class="inspector-group-title">行距与段距</div>
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">行距规则</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboLineSpacing"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择或搜索 Word 行距（支持倍数、固定磅值与最小值）"
+                  >
+                    <span class="combo-value" id="comboLineSpacingVal">1.35 倍</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">段落间距</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboParaSpacing"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择 Word 常用段距，或自定义精确段前/段后（支持磅与行）"
+                  >
+                    <span class="combo-value" id="comboParaSpacingVal">标准 (0/6磅)</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="custom-para-panel" id="customParaPanel" hidden>
+                <div class="custom-para-head">
+                  <span class="custom-para-title">自定义段前 / 段后</span>
+                  <div class="mini-seg-group custom-unit-group" role="radiogroup" aria-label="段距单位">
+                    <button type="button" class="mini-seg-btn is-active" data-para-unit="pt" aria-pressed="true">磅</button>
+                    <button type="button" class="mini-seg-btn" data-para-unit="lines" aria-pressed="false">行</button>
+                  </div>
+                </div>
+                <div class="custom-para-grid">
+                  <label class="custom-para-item" for="optParaBefore">
+                    <span class="custom-para-label">段前</span>
+                    <span class="custom-para-input-wrap">
+                      <input type="number" id="optParaBefore" class="custom-para-input" min="0" max="72" step="0.5" value="0" inputmode="decimal" />
+                      <span class="custom-para-unit-tag" data-para-unit-label>磅</span>
+                    </span>
+                  </label>
+                  <label class="custom-para-item" for="optParaAfter">
+                    <span class="custom-para-label">段后</span>
+                    <span class="custom-para-input-wrap">
+                      <input type="number" id="optParaAfter" class="custom-para-input" min="0" max="72" step="0.5" value="8" inputmode="decimal" />
+                      <span class="custom-para-unit-tag" data-para-unit-label>磅</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector-section-card">
+              <div class="inspector-group-title">细节排版</div>
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">标题编号</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboHeadingNumbering"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="为各级标题一键应用多级编号（数字 1.1 或中文 一、，自动跳过代码块）"
+                  >
+                    <span class="combo-value" id="comboHeadingNumberingVal">保持原文</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">表格字号</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboTableFontSize"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="独立设置表格文字大小（论文常要求正文小四、表格五号或小五）"
+                  >
+                    <span class="combo-value" id="comboTableFontSizeVal">10pt</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="inspector-cell">
+                <span class="inspector-cell-label">引用样式</span>
+                <div class="mini-seg-group" role="radiogroup" aria-label="引用块排版样式">
+                  <button type="button" class="mini-seg-btn is-active" data-quote-style="classic" aria-pressed="true">底纹框</button>
+                  <button type="button" class="mini-seg-btn" data-quote-style="academic" aria-pressed="false">楷体引文</button>
+                  <button type="button" class="mini-seg-btn" data-quote-style="border" aria-pressed="false">细线框</button>
+                </div>
+              </div>
+
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">文档配色</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboColorTheme"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择 12 套精选 Word 配色（含公文红头）或输入十六进制色值"
+                  >
+                    <span class="combo-swatch-wrap">
+                      <span class="color-swatch-dot" id="comboColorDot" style="--swatch-color: #111111" aria-hidden="true"></span>
+                      <span class="combo-value" id="comboColorThemeVal">经典纯黑</span>
+                    </span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">代码风格</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboCodeTheme"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择 6 套 Word 代码块底色与边框风格"
+                  >
+                    <span class="combo-swatch-wrap">
+                      <span class="color-swatch-dot" id="comboCodeDot" style="--swatch-color: #E2E8F0" aria-hidden="true"></span>
+                      <span class="combo-value" id="comboCodeThemeVal">浅灰打印</span>
+                    </span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 页签 2：页面（纸张与边距 · 页眉页脚与水印 · 页码与首页） -->
+          <div class="inspector-panel" data-inspector-panel="page" role="tabpanel" hidden>
+            <div class="inspector-section-card">
+              <div class="inspector-group-title">纸张与边距</div>
+              <div class="inspector-grid-2">
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">纸张规格</span>
+                  <button
+                    type="button"
+                    class="combo-trigger"
+                    id="comboPaperSize"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    title="选择 Word 纸张尺寸（A4 / B5 / A5 / Letter）"
+                  >
+                    <span class="combo-value" id="comboPaperSizeVal">A4</span>
+                    <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="inspector-cell">
+                  <span class="inspector-cell-label">纸张方向</span>
+                  <div class="mini-seg-group" role="radiogroup" aria-label="纸张方向">
+                    <button type="button" class="mini-seg-btn is-active" data-orientation="portrait" aria-pressed="true">纵向</button>
+                    <button type="button" class="mini-seg-btn" data-orientation="landscape" aria-pressed="false">横向</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inspector-cell">
+                <span class="inspector-cell-label">页边距</span>
+                <button
+                  type="button"
+                  class="combo-trigger"
+                  id="comboPageMargins"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  title="选择 Word 常用页边距，或自定义上下左右厘米值"
+                >
+                  <span class="combo-value" id="comboPageMarginsVal">常规 (2.54/3.18cm)</span>
+                  <i data-lucide="chevron-down" class="ui-icon combo-caret" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="custom-para-panel" id="customMarginPanel" hidden>
+                <div class="custom-para-head">
+                  <span class="custom-para-title">自定义上下左右</span>
+                  <span class="custom-para-label">厘米 (cm)</span>
+                </div>
+                <div class="custom-para-grid">
+                  <label class="custom-para-item" for="optMarginTop">
+                    <span class="custom-para-label">上</span>
+                    <span class="custom-para-input-wrap">
+                      <input type="number" id="optMarginTop" class="custom-para-input" min="0.5" max="6" step="0.1" value="2.54" inputmode="decimal" />
+                      <span class="custom-para-unit-tag">cm</span>
+                    </span>
+                  </label>
+                  <label class="custom-para-item" for="optMarginBottom">
+                    <span class="custom-para-label">下</span>
+                    <span class="custom-para-input-wrap">
+                      <input type="number" id="optMarginBottom" class="custom-para-input" min="0.5" max="6" step="0.1" value="2.54" inputmode="decimal" />
+                      <span class="custom-para-unit-tag">cm</span>
+                    </span>
+                  </label>
+                  <label class="custom-para-item" for="optMarginLeft">
+                    <span class="custom-para-label">左</span>
+                    <span class="custom-para-input-wrap">
+                      <input type="number" id="optMarginLeft" class="custom-para-input" min="0.5" max="6" step="0.1" value="3.18" inputmode="decimal" />
+                      <span class="custom-para-unit-tag">cm</span>
+                    </span>
+                  </label>
+                  <label class="custom-para-item" for="optMarginRight">
+                    <span class="custom-para-label">右</span>
+                    <span class="custom-para-input-wrap">
+                      <input type="number" id="optMarginRight" class="custom-para-input" min="0.5" max="6" step="0.1" value="3.18" inputmode="decimal" />
+                      <span class="custom-para-unit-tag">cm</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="inspector-section-card">
+              <div class="inspector-group-title">页眉、页脚与水印</div>
+              <div class="inspector-field">
+                <label for="optHeaderText" class="inspector-label">页眉</label>
+                <input
+                  type="text"
+                  id="optHeaderText"
+                  class="inspector-text-input"
+                  placeholder="选填，如：本科毕业论文"
+                  maxlength="60"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="inspector-field">
+                <span class="inspector-label">对齐</span>
+                <div class="mini-seg-group" role="radiogroup" aria-label="页眉对齐方式">
+                  <button type="button" class="mini-seg-btn" data-header-align="left" aria-pressed="false">居左</button>
+                  <button type="button" class="mini-seg-btn is-active" data-header-align="center" aria-pressed="true">居中</button>
+                  <button type="button" class="mini-seg-btn" data-header-align="right" aria-pressed="false">居右</button>
+                </div>
+              </div>
+              <div class="inspector-field">
+                <label for="optFooterText" class="inspector-label">页脚</label>
+                <input
+                  type="text"
+                  id="optFooterText"
+                  class="inspector-text-input"
+                  placeholder="选填，如：内部资料 · 请勿外传"
+                  maxlength="60"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="inspector-field">
+                <label for="optWatermarkText" class="inspector-label">水印</label>
+                <div class="inspector-input-wrap">
+                  <input
+                    type="text"
+                    id="optWatermarkText"
+                    class="inspector-text-input"
+                    placeholder="选填斜向淡灰水印（最多24字）"
+                    maxlength="24"
+                    autocomplete="off"
+                  />
+                  <button
+                    type="button"
+                    class="inspector-input-clear"
+                    id="btnClearWatermark"
+                    title="清空水印"
+                    aria-label="清空水印"
+                    hidden
+                  >
+                    <i data-lucide="x" class="ui-icon" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="watermark-quick-row" aria-label="常用水印快捷填充">
+                <button type="button" class="wm-chip" data-wm-preset="草稿" aria-pressed="false">草稿</button>
+                <button type="button" class="wm-chip" data-wm-preset="内部机密" aria-pressed="false">内部机密</button>
+                <button type="button" class="wm-chip" data-wm-preset="仅供审阅" aria-pressed="false">仅供审阅</button>
+              </div>
+            </div>
+
+            <div class="switch-card-group">
+              <button type="button" class="switch-row toggle-btn" id="btnPageNumber" aria-pressed="false">
+                <span class="switch-row-stack">
+                  <span class="switch-row-label">
+                    <i data-lucide="hash" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                    <span>底部自动页码</span>
+                  </span>
+                  <span class="switch-row-desc">导出 Word 后每页底部居中编号</span>
+                </span>
+                <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+              </button>
+
+              <div class="pagenum-style-bar" id="pageNumStylePanel" hidden>
+                <span class="pagenum-style-label">页码显示格式</span>
+                <div class="pagenum-style-grid" role="radiogroup" aria-label="页码显示样式">
+                  <button type="button" class="pagenum-chip is-active" data-pagenum-style="dash" aria-pressed="true">— 1 —</button>
+                  <button type="button" class="pagenum-chip" data-pagenum-style="plain" aria-pressed="false">1</button>
+                  <button type="button" class="pagenum-chip" data-pagenum-style="cn" aria-pressed="false">第 1 页</button>
+                  <button type="button" class="pagenum-chip" data-pagenum-style="cn-total" aria-pressed="false">第 1/N 页</button>
+                </div>
+              </div>
+
+              <button type="button" class="switch-row toggle-btn" id="btnDiffFirstPage" aria-pressed="false">
+                <span class="switch-row-stack">
+                  <span class="switch-row-label">
+                    <i data-lucide="book-marked" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                    <span>首页隐藏页眉页脚</span>
+                  </span>
+                  <span class="switch-row-desc">论文封面/首页不显示页眉与页码</span>
+                </span>
+                <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 页签 3：规范（文档结构与目录 · 段落与表格 · AI 智能净化细分） -->
+          <div class="inspector-panel" data-inspector-panel="rules" role="tabpanel" hidden>
+            <div class="inspector-group">
+              <div class="inspector-group-title">文档结构与目录</div>
+              <div class="switch-card-group">
+                <button type="button" class="switch-row toggle-btn" id="btnIncludeToc" aria-pressed="false">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="list-tree" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>插入自动更新目录</span>
+                    </span>
+                    <span class="switch-row-desc">文首插入 Word 目录域，右键更新即出页码</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+
+                <button type="button" class="switch-row toggle-btn" id="btnCenterH1" aria-pressed="false">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="align-center" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>一级标题居中</span>
+                    </span>
+                    <span class="switch-row-desc">文档主标题自动居中排版</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+
+                <button type="button" class="switch-row toggle-btn" id="btnPageBreakH1" aria-pressed="false">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="file-plus-2" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>大标题自动分页</span>
+                    </span>
+                    <span class="switch-row-desc">第 2 章起每个一级标题另起一页</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="inspector-group">
+              <div class="inspector-group-title">段落与表格规范</div>
+              <div class="switch-card-group">
+                <button type="button" class="switch-row toggle-btn" id="btnIndent" aria-pressed="false">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="indent-increase" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>正文首行空两格</span>
+                    </span>
+                    <span class="switch-row-desc">自动避开标题、表格与公式</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+
+                <button type="button" class="switch-row toggle-btn" id="btnThreeLine" aria-pressed="false">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="table" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>学术三线表</span>
+                    </span>
+                    <span class="switch-row-desc">全篇表格转为标准论文三线表</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+
+                <button type="button" class="switch-row toggle-btn is-on" id="btnRepeatHeader" aria-pressed="true">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="rows-3" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>长表格跨页重复表头</span>
+                    </span>
+                    <span class="switch-row-desc">翻页自动重复首行并防止单行撕裂</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="inspector-group">
+              <div class="inspector-group-title">AI 内容智能净化</div>
+              <div class="switch-card-group">
+                <button type="button" class="switch-row toggle-btn is-on" id="btnStripThinking" aria-pressed="true">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="sparkles" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>去除深度思考过程</span>
+                    </span>
+                    <span class="switch-row-desc">清理 DeepSeek / 豆包 / Kimi 思考块</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+
+                <button type="button" class="switch-row toggle-btn is-on" id="btnStripCitations" aria-pressed="true">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="quote" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>去除联网引用角标</span>
+                    </span>
+                    <span class="switch-row-desc">清理 [1]、[citation:1] 等联网来源标记</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+
+                <button type="button" class="switch-row toggle-btn is-on" id="btnStripWatermark" aria-pressed="true">
+                  <span class="switch-row-stack">
+                    <span class="switch-row-label">
+                      <i data-lucide="eraser" class="ui-icon switch-lead-icon" aria-hidden="true"></i>
+                      <span>去除末尾 AI 声明</span>
+                    </span>
+                    <span class="switch-row-desc">清除“以上内容由 AI 生成，请仔细甄别”</span>
+                  </span>
+                  <span class="apple-switch" aria-hidden="true"><span class="apple-switch-knob"></span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 保存个人常用模板微浮条（点击底部「存为模板」展开） -->
+        <div class="save-preset-drawer" id="savePresetDrawer" hidden>
+          <input
+            type="text"
+            id="savePresetNameInput"
+            class="inspector-text-input save-preset-input"
+            placeholder="输入模板名，如：本科毕业论文"
+            maxlength="16"
+            autocomplete="off"
+          />
+          <button type="button" class="save-preset-confirm" id="btnSavePresetConfirm">保存</button>
+          <button type="button" class="save-preset-cancel" id="btnSavePresetCancel" aria-label="取消">取消</button>
+        </div>
+
+        <!-- 底部固定操作栏：存为模板 + 恢复默认 -->
+        <div class="inspector-bottom-bar">
+          <button type="button" class="inspector-reset-btn inspector-save-btn" id="btnSavePreset" title="把当前全部排版参数保存到本机，下次一键复用">
+            <i data-lucide="bookmark-plus" class="ui-icon" aria-hidden="true"></i>
+            <span>存为模板</span>
+          </button>
+          <button type="button" class="inspector-reset-btn" id="btnInspectorReset" title="将当前预设的所有微调恢复为默认参数">
+            <i data-lucide="rotate-ccw" class="ui-icon" aria-hidden="true"></i>
+            <span>恢复当前默认</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 移动端吸底组合导出主按钮（< 900px 显示） -->
+    <div class="mobile-sticky-cta">
+      <div class="export-split-btn mobile-split-btn">
+        <button type="button" class="btn-primary-cta split-main-btn mobile-download-btn" id="btnMobileDownload" disabled>
+          <i data-lucide="download" class="ui-icon ui-icon-cta" aria-hidden="true"></i>
+          <span class="btn-mobile-label">立即导出 Word (.docx)</span>
+        </button>
+        <span class="split-divider" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="btn-primary-cta split-caret-btn mobile-caret-btn"
+          id="btnMobileExportMenu"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-label="更多导出格式"
+          title="选择导出 Word / PDF / Markdown"
+          disabled
+        >
+          <i data-lucide="chevron-up" class="ui-icon split-caret-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word 字体 / 字号 / 行距 / 配色共用可搜索下拉浮层 -->
+  <div class="combo-popover" id="comboPopover" role="dialog" aria-label="格式搜索选择器" hidden>
+    <div class="combo-search-wrap">
+      <i data-lucide="search" class="ui-icon combo-search-icon" aria-hidden="true"></i>
+      <input
+        type="search"
+        id="comboSearchInput"
+        class="combo-search-input"
+        placeholder="搜索..."
+        autocomplete="off"
+      />
+    </div>
+    <div class="combo-list" id="comboList" role="listbox"></div>
+  </div>
+
+  <!-- 统一导出格式下拉菜单（Word / PDF / Markdown） -->
+  <div class="export-popover" id="exportPopover" role="menu" aria-label="选择导出格式" hidden>
+    <button type="button" class="export-menu-item" id="btnExportWordMenu" role="menuitem">
+      <i data-lucide="file-check" class="ui-icon export-menu-icon is-word" aria-hidden="true"></i>
+      <span class="export-menu-body">
+        <span class="export-menu-title">导出 Word (.docx)</span>
+        <span class="export-menu-desc">标准排版 · 公式可双击编辑</span>
+      </span>
+    </button>
+    <button type="button" class="export-menu-item" id="btnExportPdf" role="menuitem">
+      <i data-lucide="printer" class="ui-icon export-menu-icon" aria-hidden="true"></i>
+      <span class="export-menu-body">
+        <span class="export-menu-title">打印 / 另存为 PDF</span>
+        <span class="export-menu-desc">按当前纸张与边距调起系统打印</span>
+      </span>
+    </button>
+    <button type="button" class="export-menu-item" id="btnExportMd" role="menuitem">
+      <i data-lucide="file-text" class="ui-icon export-menu-icon" aria-hidden="true"></i>
+      <span class="export-menu-body">
+        <span class="export-menu-title">导出 Markdown (.md)</span>
+        <span class="export-menu-desc">已清理杂项的纯净文本</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- 实用快捷工具 + 速查指南浮层 -->
+  <div class="help-popover" id="helpPopover" role="dialog" aria-label="实用工具与使用指南" hidden>
+    <div class="help-section">
+      <div class="help-section-title">实用快捷工具</div>
+      <div class="help-tools-grid">
+        <button type="button" class="help-tool-card" id="btnCopyPlainText" disabled>
+          <i data-lucide="align-left" class="ui-icon help-tool-icon" aria-hidden="true"></i>
+          <span class="help-tool-text">
+            <span class="help-tool-name">复制纯文本</span>
+            <span class="help-tool-desc">去 # ** 符号，直发微信/邮件</span>
+          </span>
+        </button>
+        <button type="button" class="help-tool-card" id="btnCopyCleanText" disabled>
+          <i data-lucide="copy" class="ui-icon help-tool-icon" aria-hidden="true"></i>
+          <span class="help-tool-text">
+            <span class="help-tool-name">复制干净 Markdown</span>
+            <span class="help-tool-desc">去杂项保格式，适合笔记软件</span>
+          </span>
+        </button>
+        <button type="button" class="help-tool-card" id="btnResetLayout">
+          <i data-lucide="rotate-ccw" class="ui-icon help-tool-icon" aria-hidden="true"></i>
+          <span class="help-tool-text">
+            <span class="help-tool-name">重置默认排版</span>
+            <span class="help-tool-desc">还原字体、缩放与分栏</span>
+          </span>
+        </button>
+        <button type="button" class="help-tool-card" id="btnClearStorage">
+          <i data-lucide="eraser" class="ui-icon help-tool-icon" aria-hidden="true"></i>
+          <span class="help-tool-text">
+            <span class="help-tool-name">清除本机草稿</span>
+            <span class="help-tool-desc">公用电脑用完不留痕迹</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="help-section">
+      <div class="help-section-title">高频快捷键</div>
+      <div class="help-shortcuts">
+        <div class="help-shortcut-row">
+          <span>立即导出 Word（.docx）</span>
+          <span class="help-shortcut-key">Ctrl + Enter</span>
+        </div>
+        <div class="help-shortcut-row">
+          <span>在原文中查找关键词</span>
+          <span class="help-shortcut-key">Ctrl + F</span>
+        </div>
+        <div class="help-shortcut-row">
+          <span>恢复左右默认分栏宽度</span>
+          <span class="help-shortcut-key">双击中缝线</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-section">
+      <div class="help-section-title">常见问题与避坑</div>
+      <div class="help-faq-list">
+        <details class="help-faq-item" open>
+          <summary>怎么从 DeepSeek / 豆包 / Kimi 复制最准？</summary>
+          <p>优先点 AI 回答底部的「复制」按钮，公式和表格无损还原；直接鼠标划选网页复制也可自动识别。</p>
+        </details>
+        <details class="help-faq-item">
+          <summary>Word / WPS 打开后公式点不了编辑？</summary>
+          <p>下载文档打开时若顶部提示“受保护视图”，先点<strong>「启用编辑」</strong>，再双击任意正文或表格公式即可修改。</p>
+        </details>
+        <details class="help-faq-item">
+          <summary>图片未写入 / 微信内无法保存怎么办？</summary>
+          <p>为防跨站安全风险，网页图片暂不自动写入 Word，导出后可手动插图；微信/小红书内请点右上角 <strong>···</strong> 选「在浏览器中打开」。</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="help-footer">
+      <span class="help-privacy-inline">
+        <i data-lucide="shield-check" class="ui-icon" aria-hidden="true"></i>
+        <span>免费免登录 · 文档仅实时转换不落盘，草稿仅存你本机浏览器</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- AI 自动净化明细浮层（点击底部「已净 N 处」展开） -->
+  <div class="cleaned-detail-popover" id="cleanedDetailPopover" role="dialog" aria-label="AI 净化明细" hidden>
+    <div class="cleaned-detail-head">
+      <span class="cleaned-detail-title">已自动净化以下 AI 杂项</span>
+      <button type="button" class="search-nav-btn" id="btnCloseCleanedDetail" aria-label="关闭明细">
+        <i data-lucide="x" class="ui-icon" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="cleaned-detail-list" id="cleanedDetailList"></div>
+    <div class="cleaned-detail-foot">如某项属于正文内容，可在「排版设置 → 规范」中单独关闭对应开关</div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div style="max-width:720px;margin:24px auto;padding:16px 20px;font-family:sans-serif;line-height:1.7;border:1px solid #e2e8f0;border-radius:12px;background:#fff;">
+      <h2>AI 转 Word 工作台（AI to Word Studio）</h2>
+      <p>免费开源的多 AI 平台内容免改直粘转标准 Word（.docx）工具，支持 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、ChatGPT、Claude、Gemini 内容导出为含原生可编辑 OMML 公式、学术论文三线表与 GB/T 9704 国标公文排版的 Word 文档。请启用浏览器 JavaScript 以使用实时预览工作台，或访问 <a href="/llms.txt">/llms.txt</a> 查看完整说明。</p>
+    </div>
+  </noscript>
+
+  <script src="/vendor/marked/marked.min.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script type="module" src="/app.js?v=46"></script>
+</body>
+</html>

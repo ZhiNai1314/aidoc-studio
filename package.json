@@ -1,0 +1,40 @@
+{
+  "name": "ai-to-word-studio",
+  "version": "1.1.0",
+  "description": "多 AI 平台内容免改直粘一键转标准 Word（原生可编辑公式 + 论文三线表 + 国标公文 + 实时本地预览）",
+  "keywords": [
+    "ai-to-word",
+    "markdown-to-docx",
+    "latex-to-omml",
+    "docx",
+    "word",
+    "deepseek",
+    "chatgpt",
+    "katex"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZhiNai1314/ai-to-word-studio.git"
+  },
+  "homepage": "https://github.com/ZhiNai1314/ai-to-word-studio#readme",
+  "bugs": {
+    "url": "https://github.com/ZhiNai1314/ai-to-word-studio/issues"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "verify": "node scripts/verify.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "katex": "^0.16.23",
+    "lucide": "^1.94.0",
+    "markdown-docx": "1.7.1",
+    "marked": "^15.0.8"
+  }
+}

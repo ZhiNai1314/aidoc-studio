@@ -1,0 +1,20 @@
+# 依赖与构建缓存
+node_modules/
+npm-debug.log*
+
+# 本地环境变量与密钥
+.env
+.env.local
+
+# 临时测试产出与系统文件
+*.docx
+!samples/*.docx
+.DS_Store
+Thumbs.db
+data/
+tmp/
+
+# 历史内部交接备忘与本地设计工具目录（开源发布时不纳入版本库）
+PROJECT_HANDOFF.md
+HANDOFF_V1.1.md
+.impeccable/
