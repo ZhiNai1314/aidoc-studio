@@ -40,7 +40,7 @@ if (isDirectRun) {
   const { server, config } = createAppServer();
   server.listen(config.port, config.host, () => {
     const displayHost = config.host === '0.0.0.0' ? 'localhost' : config.host;
-    console.log(`\n  AI 转 Word 工作台已启动：http://${displayHost}:${config.port}`);
+    console.log(`\n  AI 内容转 Word / PDF / Markdown 工作台已启动：http://${displayHost}:${config.port}`);
     console.log(`  健康检查：http://${displayHost}:${config.port}/api/health\n`);
   });
 

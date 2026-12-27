@@ -1,10 +1,12 @@
 {
   "name": "ai-to-word-studio",
   "version": "1.1.0",
-  "description": "多 AI 平台内容免改直粘一键转标准 Word（原生可编辑公式 + 论文三线表 + 国标公文 + 实时本地预览）",
+  "description": "多 AI 平台生成内容免改直粘，一键导出 Word（原生可编辑公式 + 论文三线表 + 国标公文）/ PDF / 纯净 Markdown / 纯文本",
   "keywords": [
     "ai-to-word",
+    "ai-content-export",
     "markdown-to-docx",
+    "markdown-to-pdf",
     "latex-to-omml",
     "docx",
     "word",

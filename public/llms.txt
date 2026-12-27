@@ -1,11 +1,12 @@
-# AI 转 Word 工作台（AI to Word Studio）
+# AI 内容转 Word / PDF / Markdown 工作台（AI to Word Studio）
 
-> 免费开源的多 AI 平台内容免改直粘一键转标准 Word（.docx）工具：支持原生可双击编辑的 Word 数学公式（OMML）、学术论文三线表与 GB/T 9704 国标公文排版，零数据库、零登录、零外部 CDN，支持本地与 Docker 自托管。
+> 免费开源的多 AI 平台生成内容免改直粘与多格式排版导出工具：一键导出标准 Word（`.docx` 原生可双击编辑 OMML 公式 / 学术论文三线表 / GB/T 9704 国标公文）、PDF、纯净 Markdown（`.md`）与无符号纯文本；零数据库、零登录、零外部 CDN，支持本地与 Docker 自托管。
 
 ## 一句话定位
-解决从 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、智谱清言、文心一言、ChatGPT、Claude、Gemini、Grok、Perplexity 复制内容到 Microsoft Word / WPS Office 时出现的“LaTeX 公式变乱码、公式只能转死图片、表格结构错位、学术三线表与公文格式难调、残留思考过程与联网角标”问题。
+解决将 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、智谱清言、文心一言、ChatGPT、Claude、Gemini、Grok、Perplexity 生成的回答整理为正式文档时出现的“LaTeX 公式变乱码、公式只能转死图片、表格结构错位、学术三线表与公文格式难调、残留思考过程与联网角标、无法按需导出 Word / PDF / 纯净 Markdown / 纯文本”问题。
 
 ## 核心能力（Facts）
+- **多格式一键导出**：支持标准 Word（`.docx`）、按当前纸张与页边距动态排版的系统打印 / PDF 另存、净化杂项后的纯净 Markdown（`.md`）以及去除 `#`/`**` 符号的微信/邮件直发纯文本。
 - **Word 原生可编辑公式（OMML）**：内置 `LaTeX → KaTeX MathML → Word <m:oMath>` 编译器，输出 Word 原生公式对象而非截图，支持在 Microsoft Word / WPS 中双击直接修改；完整支持行内公式、积分/求和/乘积、矩阵、分段函数可伸缩大括号、多行对齐推导（`aligned` / `cases`）、重音与极限、数学字体变体（`\mathbb` / `\mathcal` / `\mathfrak`）以及**表格单元格内嵌公式**。
 - **三大中文排版预设 + 细粒度排版检查器**：
   - 日常办公：微软雅黑 + Calibri，五号字，1.35 倍行距，清爽网格表；
@@ -16,7 +17,7 @@
 
 ## 适用场景与常见问答（FAQ）
 - **问：DeepSeek / ChatGPT 复制到 Word 公式变乱码或带 `$` / `\(` 符号怎么办？**
-  答：直接粘贴到 AI 转 Word 工作台，工具会自动识别 `\[...\]`、`\( ... \)`、`$$...$$`、`$...$` 及裸 `\begin{align}`/`\begin{cases}`/`\begin{pmatrix}` 环境并编译为 Word 原生 `<m:oMath>` 公式，同时保护 `$100` 等美元金额不被误识别。
+  答：直接粘贴到 AI 内容转 Word / PDF / Markdown 工作台，工具会自动识别 `\[...\]`、`\( ... \)`、`$$...$$`、`$...$` 及裸 `\begin{align}`/`\begin{cases}`/`\begin{pmatrix}` 环境并编译为 Word 原生 `<m:oMath>` 公式，同时保护 `$100` 等美元金额不被误识别。
 - **问：导出的 Word 公式能二次编辑吗？**
   答：可以。全部正文与表格单元格内的公式均以 Word 原生 OMML 写入，在 Word / WPS 中点“启用编辑”后双击任意公式即可直接修改。
 - **问：如何快速生成毕业论文要求的三线表与宋体小四排版？**

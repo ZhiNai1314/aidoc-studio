@@ -1,14 +1,14 @@
-# AI 转 Word 工作台（AI to Word Studio）
+# AI 内容转 Word / PDF / Markdown 工作台（AI to Word Studio）
 
 [![Verify](https://github.com/ZhiNai1314/ai-to-word-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/ZhiNai1314/ai-to-word-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.0.0-339933.svg)](https://nodejs.org/)
 [![Zero Build](https://img.shields.io/badge/Build-Zero%20Build%20ESM-0ea5e9.svg)](#目录结构)
 
-> **多 AI 平台内容免改直粘，实时预览并一键导出标准 Word（`.docx`）**  
+> **多 AI 平台生成内容免改直粘，实时预览并一键导出 Word（`.docx`）/ PDF / 纯净 Markdown（`.md`）/ 纯文本**  
 > 原生可双击编辑公式（OMML） · 学术论文三线表 · GB/T 9704 国标公文 · 零数据库零外部 CDN
 
-将 **DeepSeek、豆包、Kimi、腾讯元宝、通义千问、智谱清言、文心一言、ChatGPT、Claude、Gemini、Grok、Perplexity** 等大模型的回复直接粘贴（支持点平台「复制」按钮，也支持直接鼠标划选网页富文本粘贴），自动净化 AI 思考过程与联网角标，毫秒级生成符合中文排版规范的 `.docx` 文档。
+将 **DeepSeek、豆包、Kimi、腾讯元宝、通义千问、智谱清言、文心一言、ChatGPT、Claude、Gemini、Grok、Perplexity** 等大模型生成的内容直接粘贴（支持点平台「复制」按钮，也支持直接鼠标划选网页富文本粘贴），自动净化 AI 思考过程与联网角标，毫秒级导出为符合中文排版规范的 **Word（`.docx`）、PDF、纯净 Markdown（`.md`）或无符号纯文本**。
 
 ### 适用人群与典型场景
 - **高校学生与科研人员**：把 DeepSeek / ChatGPT / Claude 生成的推导过程、实验对比数据一键转为**宋体小四 + 原生可编辑公式 + 标准论文三线表 + 自动目录与页码**；
@@ -17,8 +17,9 @@
 
 ### 与常见方案的能力对比
 
-| 对比维度 | 直接复制粘贴到 Word | 常见 Markdown 转 Word 工具 | 截图 / 浏览器打印转存 | **AI 转 Word 工作台（本项目）** |
+| 对比维度 | 直接复制粘贴到 Word | 常见 Markdown 转 Word 工具 | 截图 / 浏览器打印转存 | **AI 内容转 Word / PDF / MD 工作台（本项目）** |
 | :--- | :---: | :---: | :---: | :---: |
+| **多格式导出** | 仅粘贴文本 | 多为单一 `.docx` | 仅图片 / PDF | **Word（`.docx`）+ PDF + 纯净 `.md` + 无符号纯文本** |
 | **Word 原生可双击编辑公式（OMML）** | 不支持（变 `$` / `\(` 乱码） | 仅支持简单公式，矩阵/多行常错乱 | 不支持（死图片） | **完整支持（含矩阵/积分/分段/表格内公式）** |
 | **网页划选富文本防双份乱码** | 易粘出“渲染字+源码”双份乱码 | 不支持 | 不适用 | **支持（DOM 提取原始 LaTeX 与跨行列）** |
 | **AI 思考块与联网角标净化** | 需手工逐条删 | 需手工删 | 需手工删 | **一键自动净化（保留论文 `[1][2]` 引用）** |
