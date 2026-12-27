@@ -1,23 +1,32 @@
-# AI 内容转 Word / PDF / Markdown 工作台（AI to Word Studio）
+<div align="center">
+  <img src="./public/assets/app-icon.png" alt="PastePress" width="84" height="84" />
+  <h1>PastePress · 一粘成稿</h1>
+  <p><strong>AI 内容排版与多格式导出工作台（Word / PDF / Markdown / 纯文本）</strong></p>
+  <p>
+    <a href="https://github.com/ZhiNai1314/aidoc-studio/actions/workflows/ci.yml"><img src="https://github.com/ZhiNai1314/aidoc-studio/actions/workflows/ci.yml/badge.svg" alt="Verify" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+    <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%3E%3D22.0.0-339933.svg" alt="Node.js >= 22" /></a>
+    <a href="./docker-compose.yml"><img src="https://img.shields.io/badge/Docker-Self--Hosted-2496ed.svg" alt="Docker Self-Hosted" /></a>
+    <a href="#目录结构"><img src="https://img.shields.io/badge/Build-Zero%20Build%20ESM-0ea5e9.svg" alt="Zero Build ESM" /></a>
+  </p>
+  <p>
+    简体中文 · <a href="#english-overview">English Overview</a> · <a href="#界面预览与-word-真机导出实拍">真机实拍</a> · <a href="#快速开始">快速开始</a> · <a href="#docker-与反向代理部署">Docker 部署</a>
+  </p>
+</div>
 
-[![Verify](https://github.com/ZhiNai1314/ai-to-word-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/ZhiNai1314/ai-to-word-studio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.0.0-339933.svg)](https://nodejs.org/)
-[![Zero Build](https://img.shields.io/badge/Build-Zero%20Build%20ESM-0ea5e9.svg)](#目录结构)
+> **如果说 `MarkItDown` 负责把文档喂给 AI，那么 `PastePress` 负责把 AI 吐出的草稿变成能直接交差、投稿、发通知的正式文档。**  
+> 原生可双击编辑公式（OMML） · 学术论文三线表 · GB/T 9704 国标公文 · 零安装零登录不落盘
 
-> **多 AI 平台生成内容免改直粘，实时预览并一键导出 Word（`.docx`）/ PDF / 纯净 Markdown（`.md`）/ 纯文本**  
-> 原生可双击编辑公式（OMML） · 学术论文三线表 · GB/T 9704 国标公文 · 零数据库零外部 CDN
-
-将 **DeepSeek、豆包、Kimi、腾讯元宝、通义千问、智谱清言、文心一言、ChatGPT、Claude、Gemini、Grok、Perplexity** 等大模型生成的内容直接粘贴（支持点平台「复制」按钮，也支持直接鼠标划选网页富文本粘贴），自动净化 AI 思考过程与联网角标，毫秒级导出为符合中文排版规范的 **Word（`.docx`）、PDF、纯净 Markdown（`.md`）或无符号纯文本**。
+将 **DeepSeek、ChatGPT、Claude、豆包、Kimi、腾讯元宝、通义千问、智谱清言、文心一言、Gemini、Grok、Perplexity** 等大模型生成的内容直接粘入（支持点平台「复制」按钮，也支持鼠标直接划选网页富文本），在浏览器双画布中实时预览排版，毫秒级导出为可直接交付的 **Word（`.docx`）、PDF、纯净 Markdown（`.md`）或无符号纯文本**。
 
 ### 适用人群与典型场景
-- **高校学生与科研人员**：把 DeepSeek / ChatGPT / Claude 生成的推导过程、实验对比数据一键转为**宋体小四 + 原生可编辑公式 + 标准论文三线表 + 自动目录与页码**；
-- **政企与职场办公**：快速把 AI 起草的通知、汇报材料按 **GB/T 9704 国标公文规范**（方正小标宋总标题、黑体/楷体多级标题、仿宋_GB2312 三号正文、固定值 28 磅行距）直出 Word；
-- **隐私敏感与内网团队**：零数据库、零账号、文档纯内存转换不落盘，单容器 256MB–512MB 内存即可私有部署。
+- **高校学生与科研人员**：把 DeepSeek / ChatGPT / Claude 生成的公式推导、实验对比数据一键转为**宋体小四 + 原生可双击编辑公式 + 标准论文三线表 + 自动目录与页码**；
+- **政企与职场办公**：快速把 AI 起草的通知、汇报材料按 **GB/T 9704 国标公文规范**（方正小标宋总标题、黑体/楷体多级标题、仿宋_GB2312 三号正文、固定值 28 磅行距）直出 Word 或 PDF；
+- **隐私敏感与内网团队**：零数据库、零账号、零外部 CDN、文档纯内存转换不落盘，单容器 `256MB ~ 512MB` 内存即可离线私有部署。
 
 ### 与常见方案的能力对比
 
-| 对比维度 | 直接复制粘贴到 Word | 常见 Markdown 转 Word 工具 | 截图 / 浏览器打印转存 | **AI 内容转 Word / PDF / MD 工作台（本项目）** |
+| 对比维度 | 直接复制粘贴到 Word | 常见 Markdown 转 Word 工具 | 截图 / 浏览器打印转存 | **PastePress · 一粘成稿（本项目）** |
 | :--- | :---: | :---: | :---: | :---: |
 | **多格式导出** | 仅粘贴文本 | 多为单一 `.docx` | 仅图片 / PDF | **Word（`.docx`）+ PDF + 纯净 `.md` + 无符号纯文本** |
 | **Word 原生可双击编辑公式（OMML）** | 不支持（变 `$` / `\(` 乱码） | 仅支持简单公式，矩阵/多行常错乱 | 不支持（死图片） | **完整支持（含矩阵/积分/分段/表格内公式）** |
@@ -216,6 +225,18 @@ word.example.com {
    服务端纯内存实时转换不落盘，日志零正文、零文件名、零原始 IP；前端所有依赖均由本地 `node_modules` 静态托管（零外部 CDN），配合 `Dockerfile` 可直接部署在离线内网。
 6. **如何配置线上正式域名的 SEO 与 GEO（AI 搜索引擎收录）？**  
    项目已内置 `/robots.txt`（放行主流搜索引擎与 GPTBot / PerplexityBot / ClaudeBot 等 AI 搜索爬虫）、`/sitemap.xml`、`/llms.txt` 及页面 `JSON-LD` 结构化数据；上线绑定域名时在 `.env` 中设置 `SITE_URL=https://你的域名` 即可自动输出完整规范地址。
+
+---
+
+## English Overview
+
+**PastePress** (`aidoc-studio`) is a zero-build, privacy-first web typesetting workbench that turns raw LLM outputs (**ChatGPT, DeepSeek, Claude, Gemini, Perplexity, Doubao, Kimi, Qwen**, etc.) into publication-ready documents in one paste:
+
+- **Multi-Format Delivery**: Export to standard **Microsoft Word (`.docx`)**, print-ready **PDF**, sanitized **Markdown (`.md`)**, or clean **Plain Text**.
+- **Native Editable Word Equations (OMML)**: Pure JavaScript `LaTeX → KaTeX MathML → Word <m:oMath>` compiler (no Pandoc or Python required). Supports inline/block equations, matrices, integrals, piecewise `cases`, `aligned` multi-line derivations, `\mathbb`/`\mathcal`/`\mathfrak`, and equations nested inside table cells — double-click to edit directly in Microsoft Word or WPS Office while keeping `$100` currency amounts untouched.
+- **AI Noise Sanitizer & Rich-Text Paste Recovery**: Automatically strips `<think>` reasoning blocks, web search citation markers, and trailing AI disclaimers while preserving academic `[1][2]` citations; recovers original LaTeX and merged HTML tables even when dragging and copying rendered web pages directly.
+- **Academic & Official Presets**: Built-in presets for daily office reports, **academic three-line tables (1.5pt / 0.75pt)**, and **GB/T 9704 Chinese official documents**, plus 34 fonts, dynamic TOC, page numbering, and watermarks.
+- **Zero Database & Air-Gapped Ready**: Pure Node.js (`>= 22`) ESM, in-memory streaming conversion (never writes user documents to disk), zero external CDN requests, and ready for 1-click Docker self-hosting (`docker compose up -d --build`).
 
 ---
 

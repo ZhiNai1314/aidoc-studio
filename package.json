@@ -1,8 +1,10 @@
 {
-  "name": "ai-to-word-studio",
+  "name": "aidoc-studio",
   "version": "1.1.0",
-  "description": "多 AI 平台生成内容免改直粘，一键导出 Word（原生可编辑公式 + 论文三线表 + 国标公文）/ PDF / 纯净 Markdown / 纯文本",
+  "description": "PastePress（一粘成稿）：多 AI 平台生成内容免改直粘，实时排版并一键导出 Word（原生可编辑 OMML 公式 + 论文三线表 + GB/T 9704 国标公文）/ PDF / 纯净 Markdown / 纯文本",
   "keywords": [
+    "pastepress",
+    "aidoc-studio",
     "ai-to-word",
     "ai-content-export",
     "markdown-to-docx",
@@ -17,11 +19,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZhiNai1314/ai-to-word-studio.git"
+    "url": "https://github.com/ZhiNai1314/aidoc-studio.git"
   },
-  "homepage": "https://github.com/ZhiNai1314/ai-to-word-studio#readme",
+  "homepage": "https://github.com/ZhiNai1314/aidoc-studio#readme",
   "bugs": {
-    "url": "https://github.com/ZhiNai1314/ai-to-word-studio/issues"
+    "url": "https://github.com/ZhiNai1314/aidoc-studio/issues"
   },
   "type": "module",
   "private": true,
