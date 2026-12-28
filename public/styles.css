@@ -230,10 +230,9 @@ a:focus-visible {
 .brand-icon-img {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(27, 86, 196, 0.12);
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.18));
   flex-shrink: 0;
 }
 
